@@ -6,11 +6,13 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        gemfiles: [rails5]  # , rails6]
-        rubies: [2.4, 2.5]  # , 2.6, 2.7, '3.0']
+        gemfiles: [rails4, rails5, rails6]
+        rubies: [2.4, 2.5, 2.6, 2.7, '3.0']
         exclude:
+          - rubies: 2.7
+            gemfiles: rails4
           - rubies: '3.0'
-            gemfiles: rails5
+            gemfiles: rails4
           - rubies: 2.4
             gemfiles: rails6
     runs-on: ubuntu-latest

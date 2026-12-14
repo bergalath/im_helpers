@@ -184,7 +184,11 @@ module ImHelpers
     end
 
     # see http://www.vatlive.com
-    @@tax_rates=YAML.load_file(File.dirname(__FILE__) + '/../../config/tax_rates.yml')[:tax_rates]
+    @@tax_rates = if YAML.respond_to?(:unsafe_load_file)
+      YAML.unsafe_load_file(File.dirname(__FILE__) + '/../../config/tax_rates.yml')[:tax_rates]
+    else
+      YAML.load_file(File.dirname(__FILE__) + '/../../config/tax_rates.yml')[:tax_rates]
+    end
 
     def self.tax_rates
       @@tax_rates

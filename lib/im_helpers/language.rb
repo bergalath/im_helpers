@@ -1,7 +1,11 @@
 module ImHelpers
   class Language
     def self.native_languages
-      @@native_languages||=YAML.load(File.read( File.dirname(__FILE__) + "/../../config/native_languages.yml"))[:native_languages]
+      @@native_languages ||= if YAML.respond_to?(:unsafe_load)
+        YAML.unsafe_load(File.read(File.dirname(__FILE__) + "/../../config/native_languages.yml"))[:native_languages]
+      else
+        YAML.load(File.read(File.dirname(__FILE__) + "/../../config/native_languages.yml"))[:native_languages]
+      end
     end
 
     def self.all

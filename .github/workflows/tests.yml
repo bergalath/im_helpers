@@ -7,12 +7,12 @@ jobs:
       fail-fast: true
       matrix:
         gemfiles: [rails5]  # , rails6]
-        rubies: [2.4, 2.5]  # , 2.6, 2.7, '3.0']
-        exclude:
-          - rubies: '3.0'
-            gemfiles: rails5
-          - rubies: 2.4
-            gemfiles: rails6
+        rubies: [2.4, 2.7, 3.2]
+        # exclude:
+        #   - rubies: '3.0'
+        #     gemfiles: rails5
+        #   - rubies: 2.4
+        #     gemfiles: rails6
     runs-on: ubuntu-latest
 
     # $BUNDLE_GEMFILE must be set at the job level, so it is set for all steps

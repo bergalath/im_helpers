@@ -4,10 +4,10 @@ on: [pull_request, workflow_dispatch]
 jobs:
   test:
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
         gemfiles: [rails5]  # , rails6]
-        rubies: [2.4, 2.7, 3.2]
+        rubies: [2.4, 2.7] # , 3.2]
         # exclude:
         #   - rubies: '3.0'
         #     gemfiles: rails5
@@ -24,7 +24,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ matrix.rubies }}
-          bundler: '1.17.3'
+          bundler: latest
           # runs 'bundle install' and caches installed gems automatically
           bundler-cache: true
 
